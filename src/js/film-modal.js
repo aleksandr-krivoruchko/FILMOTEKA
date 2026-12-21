@@ -209,7 +209,7 @@ async function fetch(name) {
 
 // Функция обработки события на кнопку открытия трейлера
 function onTrailerBtnClick(e) {
-  const trailer = e.target.parentNode.nextElementSibling;
+  const trailer = refs.modalContainer.querySelector('.trailer-video');
   const x = document.querySelector('.close-cross');
 
   currentTrailerTitle = trailer.dataset.title;
