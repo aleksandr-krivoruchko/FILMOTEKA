@@ -26,7 +26,12 @@ export function fetch() {
 
 fetch();
 
+let paginationListening = false;
+
+// Registers the page-change handler once (it used to be added on every Home click)
 export function paginationOn() {
+  if (paginationListening) return;
+  paginationListening = true;
   pagination.on('afterMove', event => {
     const currentPage = event.page;
     fetchMovies(currentPage).then(data => {

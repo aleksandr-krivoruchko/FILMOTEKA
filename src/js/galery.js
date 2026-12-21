@@ -29,6 +29,10 @@ export function getColection() {
 export function renderGalery({ results }) {
   const markup = getGenres(results).map(filmCard);
   refs.gallery.innerHTML = '';
+  if (markup.length === 0) {
+    refs.gallery.innerHTML = `<li class="library__empty">${t('filters.empty')}</li>`;
+    return;
+  }
   refs.gallery.insertAdjacentHTML('beforeend', markup.join(''));
   translate(refs.gallery);
 

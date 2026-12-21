@@ -148,10 +148,19 @@ function backDropHandler(e) {
 
 // Закрытие модалки
 function onCloseModal() {
+  stopTrailer();
   refs.modal.classList.toggle('is-hidden');
   document.removeEventListener('keydown', onEscapeClick);
   refs.modal.removeEventListener('click', backDropHandler);
   document.body.style.overflow = '';
+}
+
+// Stops the trailer: a hidden iframe would keep playing sound
+function stopTrailer() {
+  const trailer = refs.modalContainer.querySelector('.trailer-video');
+  if (!trailer) return;
+  trailer.setAttribute('src', 'about:blank');
+  trailer.classList.remove('active');
 }
 
 // Обработка события по эскейпу

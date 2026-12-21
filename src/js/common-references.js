@@ -5,6 +5,7 @@ export const refs = {
   homeBtn: document.querySelector('[data-home-btn]'),
   libBtn: document.querySelector('[data-lib-btn]'),
   form: document.querySelector('.header-form'),
+  filters: document.querySelector('[data-filters]'),
   btnList: document.querySelector('.button-list'),
   galery: document.querySelector('.library__list'),
   headerIcon: document.querySelector('.header__home-link'),

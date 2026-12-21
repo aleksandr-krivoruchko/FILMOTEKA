@@ -378,3 +378,29 @@
     opacity: 0.6;
   }
 }
+
+// On tablet/desktop the language switcher sits right under the day/night toggle
+// (the toggle is absolutely positioned in .header; on mobile it is hidden)
+@media screen and (min-width: 768px) {
+  .header .site-nav__item--lang {
+    position: static;
+  }
+  .header .site-nav__item--lang .lang-switch {
+    position: absolute;
+    top: 52px; // same line as the menu items
+    right: 9px; // centred under the toggle (toggle: right 10px, 42px wide)
+  }
+}
+
+// On mobile the day/night toggle is hidden: the language switcher takes its corner
+@media screen and (max-width: 767.9px) {
+  .header .site-nav__item--lang {
+    position: static;
+    margin: 0;
+  }
+  .header .site-nav__item--lang .lang-switch {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+  }
+}
