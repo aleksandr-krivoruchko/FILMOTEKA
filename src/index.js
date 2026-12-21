@@ -1,5 +1,7 @@
 import './sass/main.scss';
 
+import './js/i18n';
+
 import './js/common-references';
 import './js/header';
 import "./js/preloader";

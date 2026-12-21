@@ -13,7 +13,7 @@ export default class Api {
 
     // ----- Метод класса для запроса фильмов по ключевому слову -----
     async fetchSearchMovies() {
-        const url = `${BASE_URL}search/movie?api_key=${API_KEY}&query=${this.searchQuery}&page=${this.page}`;
+        const url = `${BASE_URL}search/movie?api_key=${API_KEY}&query=${encodeURIComponent(this.searchQuery)}&page=${this.page}`;
 
         try {
             const response = await axios.get(url);
@@ -27,7 +27,7 @@ export default class Api {
     };
 
       async fetchGenre() {
-        const url = `${BASE_URL}genre/movie/list?api_key=${API_KEY}&language=en-US`;
+        const url = `${BASE_URL}genre/movie/list?api_key=${API_KEY}`;
 
         try {
             const data = await axios.get(url);

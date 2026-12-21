@@ -6,6 +6,7 @@ import { saveData, loadData} from './storage';
 import { auth, writeUserData, readUserData } from './auth';
 import {onWatchBtnClick, onQueueBtnClick} from "./header-buttons-handlers";
 import axios from 'axios';
+import { lang, t, translate } from './i18n';
 
 Notiflix.Notify.init({
   width: '300px',
@@ -57,10 +58,22 @@ function onOpenModal(e) {
   fetchMovieById(currentFilmId).then(createModal);
 
 }
-function createModal(data) {
+async function createModal(data) {
+  // TMDB has no Ukrainian description for some films: fall back to English
+  if (!data.overview && lang !== 'en') {
+    try {
+      const { data: en } = await axios.get(
+        `https://api.themoviedb.org/3/movie/${data.id}?api_key=0a0eacc01c98f8ef04ac7ca82867ea4e&language=en-US`,
+      );
+      data.overview = en.overview;
+    } catch (e) {
+      console.log(e);
+    }
+  }
   const markup = modalMovie(data);
 
   refs.modalContainer.insertAdjacentHTML('beforeend', markup);
+  translate(refs.modalContainer);
   refs.modal.classList.remove('is-hidden');
   document.body.style.overflow = 'hidden';
 
@@ -78,7 +91,7 @@ function onAddWatchedBtn(e) {
 	  filmsIds.watchedFilmsIds = filmsIds.watchedFilmsIds.filter(id => id !== currentFilmId);
 button.classList.remove('button--warning');
 button.classList.add('button--orange');
-button.textContent = 'add to watched';
+button.textContent = t('modal.addWatched');
 
   saveData('filmsIds', filmsIds);
     onWatchBtnClick();
@@ -106,7 +119,7 @@ function onAddQueueBtn(e) {
 	  filmsIds.queueFilmsIds = filmsIds.queueFilmsIds.filter(id => id !== currentFilmId);
 button.classList.remove('button--warning');
 button.classList.add('button--orange');
-button.textContent = 'add to queue';
+button.textContent = t('modal.addQueue');
   saveData('filmsIds', filmsIds);
 onQueueBtnClick();
     return;
@@ -167,7 +180,7 @@ function addEventListeners() {
 //  Kак получить ключ https://www.pandoge.com/stati-i-sovety/kak-poluchit-api-key-dlya-raboty-s-servisom-youtube
 async function fetch(name) {
   const API = 'AIzaSyCZe9rPo2hXxE-YtCc92VzPMTl5oX22cU8';
-  const url = `https://www.googleapis.com/youtube/v3/search?q=${name}+trailer+official+russian&key=${API}`;
+  const url = `https://www.googleapis.com/youtube/v3/search?q=${encodeURIComponent(`${name} ${t('modal.trailerQuery')}`)}&key=${API}`;
   const response = await axios.get(`${url}`);
   const trailerId = response.data.items[0].id.videoId;
   return trailerId;
@@ -195,13 +208,13 @@ function checkLibraryForDuplicates() {
 	    	  if (filmsIds.queueFilmsIds.some(id => id === currentFilmId)) {
 const btnQueue = document.querySelector('[data-queue]');
 	  btnQueue.classList.add("button--warning");
-	  btnQueue.textContent = 'remove from queue';
+	  btnQueue.textContent = t('modal.removeQueue');
   }
 
       	  if (filmsIds.watchedFilmsIds.some(id => id === currentFilmId)) {
 		  const btnWatched = document.querySelector('[data-watched]');
 	  btnWatched.classList.add("button--warning");
-	  btnWatched.textContent = 'remove from watched';
+	  btnWatched.textContent = t('modal.removeWatched');
   }
 	}
 }
@@ -215,7 +228,7 @@ function checkHomepageForDuplicates() {
 if (filmsIds.queueFilmsIds.some(id => id === currentFilmId)) {
 const btnQueue = document.querySelector('[data-queue]');
 	  btnQueue.classList.add("button--warning");
-	  btnQueue.textContent = 'already added to queue';
+	  btnQueue.textContent = t('modal.alreadyQueue');
   btnQueue.setAttribute('disabled', "disabled");
   btnQueue.classList.add('card__btn--disabled');
   }
@@ -223,7 +236,7 @@ const btnQueue = document.querySelector('[data-queue]');
       	  if (filmsIds.watchedFilmsIds.some(id => id === currentFilmId)) {
 		  const btnWatched = document.querySelector('[data-watched]');
 	  btnWatched.classList.add("button--warning");
-	  btnWatched.textContent = 'already added to watched';
+	  btnWatched.textContent = t('modal.alreadyWatched');
     btnWatched.setAttribute('disabled', "disabled");
             btnWatched.classList.add('card__btn--disabled');
 
@@ -232,9 +245,10 @@ const btnQueue = document.querySelector('[data-queue]');
 
 // Получение текущей страницы
 function getCurrentPage() {
-  const currentPage = document.querySelector('.site-nav__link--current');
+  // Compare by the data attribute, not by the link text (it is translated)
+  const homeLink = document.querySelector('[data-home-btn]');
 
-  if (currentPage.textContent == 'home') {
+  if (homeLink.classList.contains('site-nav__link--current')) {
     return 'home'
   } else {
         return 'library';
@@ -249,9 +263,9 @@ function changeStyleBtn(button, name) {
 button.classList.add('button--warning');
 
           if(currentPage == 'library'){
-button.textContent = `remove from ${name}`;
+button.textContent = t(name === 'watched' ? 'modal.removeWatched' : 'modal.removeQueue');
           } else {
-            button.textContent = `added to ${name}`;
+            button.textContent = t(name === 'watched' ? 'modal.addedWatched' : 'modal.addedQueue');
             button.setAttribute('disabled', "disabled");
             button.classList.add('card__btn--disabled')
     }
@@ -262,6 +276,6 @@ function removeMovieById(button, array) {
 array = array.filter(id => id !== currentFilmId);
 button.classList.remove('button--warning');
 button.classList.add('button--orange');
-button.textContent = 'add to watched';
+button.textContent = t('modal.addWatched');
 }
 

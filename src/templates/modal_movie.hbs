@@ -11,20 +11,20 @@
   </svg>
 </button>
 <div class="card__thumb">
-	<img class="" src='https://image.tmdb.org/t/p/w400{{poster_path}}' alt={{original_title}}/>
-  <button type="button" class="trailer-btn">TRAILER</button>
+	<img class="" src='https://image.tmdb.org/t/p/w400{{poster_path}}' alt='{{title}}'/>
+  <button type="button" class="trailer-btn" data-i18n="modal.trailer">TRAILER</button>
 </div>
  <iframe class="trailer-video" data-title='{{original_title}}' src="https://www.youtube.com/embed/{{videoId}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <div class='card__wrapper'>
-  <h1 class='card__title'>{{original_title}}</h1>
+  <h1 class='card__title'>{{title}}</h1>
 
   <div class='card__description'>
     <div class='card__description--1'>
-      <p class='card__label'>Vote / Votes</p>
-      <p class='card__label'>Popularity</p>
-      <p class='card__label'>Original Title</p>
-      <p class='card__label'>Genre</p>
+      <p class='card__label' data-i18n='modal.votes'>Vote / Votes</p>
+      <p class='card__label' data-i18n='modal.popularity'>Popularity</p>
+      <p class='card__label' data-i18n='modal.originalTitle'>Original Title</p>
+      <p class='card__label' data-i18n='modal.genre'>Genre</p>
     </div>
     <div class='card__description--2'>
       <p class='card__rating'>
@@ -38,13 +38,13 @@
     </div>
   </div>
   <div class='card__about'>
-    <h2 class='card__subtitle'>About</h2>
+    <h2 class='card__subtitle' data-i18n='modal.about'>About</h2>
     <p class='card__text'>
       {{overview}}
     </p>
   </div>
   <div class='card__buttons'>
-    <button class='button button--orange card__btn' type='button' data-watched>add to Watched</button>
-    <button class='button button--orange card__btn' type='button' data-queue>add to queue</button>
+    <button class='button button--orange card__btn' type='button' data-watched data-i18n='modal.addWatched'>add to Watched</button>
+    <button class='button button--orange card__btn' type='button' data-queue data-i18n='modal.addQueue'>add to queue</button>
   </div>
 </div>

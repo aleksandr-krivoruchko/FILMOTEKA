@@ -1,4 +1,5 @@
 import { refs } from './galery';
+import { t } from './i18n';
 import { Notify } from 'notiflix/build/notiflix-notify-aio';
 import 'notiflix/dist/notiflix-3.2.2.min.css';
 import { initializeApp } from 'firebase/app';
@@ -87,11 +88,11 @@ const monitorAuthState = async () => {
   onAuthStateChanged(auth, user => {
     if (user) {
       refs.authBtn.removeEventListener('click', onAuthModalOpen);
-      refs.authBtn.textContent = `Log out`;
+      refs.authBtn.textContent = t('nav.logout');
       refs.authBtn.addEventListener('click', logOut);
     } else {
       refs.authBtn.removeEventListener('click', logOut);
-      refs.authBtn.textContent = 'Log in';
+      refs.authBtn.textContent = t('nav.login');
       refs.authBtn.addEventListener('click', onAuthModalOpen);
     }
   });

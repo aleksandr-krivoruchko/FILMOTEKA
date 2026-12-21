@@ -4,6 +4,7 @@ import emptyLs from '../templates/my-library-empty-ls.hbs';
 
 import FilmsApi from './films-api';
 import LocalStorage from './local-storage-api';
+import { translate } from './i18n';
 
 const filmApi = new FilmsApi();
 const storage = new LocalStorage();
@@ -15,6 +16,7 @@ export async function filmCardsMarkupCreate(data) {
 
 export function renderMarkup(element, markup) {
   element.insertAdjacentHTML('beforeend', markup);
+  translate(element);
 }
 
 export function clearContainerMarkup(containerRef) {

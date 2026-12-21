@@ -4,6 +4,7 @@ import filmCard from '../templates/film-card.hbs';
 import { startPreloader, stopPreloader } from './preloader';
 import { pagination } from './pagination';
 import { getGenres } from './galery';
+import { translate } from './i18n';
 
 const api = new Api();
 
@@ -104,4 +105,5 @@ function clearMovieCardContainer() {
 async function appendMovieCardMarkup(data) {
   const markup = getGenres(data).map(filmCard).join('');
   cardList.innerHTML = markup;
+  translate(cardList);
 }

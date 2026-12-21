@@ -17,6 +17,7 @@
         <div class="toggle__control"></div>
         <input
           aria-label="Dark mode toggle"
+          data-i18n-aria-label="nav.darkMode"
           class="visually-hidden"
           type="checkbox"
           checked=""
@@ -26,12 +27,19 @@
 
       <ul class="site-nav">
         <li class="site-nav__item">
-          <a class="site-nav__link site-nav__link--current" href="#" target="_self" data-home-btn
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="lang.switch">
+            <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
+            <span class="lang-switch__divider">|</span>
+            <button type="button" class="lang-switch__btn" data-lang="uk">UA</button>
+          </div>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link site-nav__link--current" href="#" target="_self" data-home-btn data-i18n="nav.home"
             >home</a
           >
         </li>
         <li class="site-nav__item">
-          <a class="site-nav__link" href="#" target="_self" data-lib-btn>my library</a>
+          <a class="site-nav__link" href="#" target="_self" data-lib-btn data-i18n="nav.library">my library</a>
         </li>
         <li class="site-nav__item">
           <button type="button" class="auth-btn site-nav__auth-btn">Log in</button>
@@ -42,7 +50,7 @@
     <div class="header-form">
       <form class="search-form">
         <div class="search-position">
-          <input type="text" autocomplete="off" name="searchQuery" placeholder="Search movies" class="header__input" />
+          <input type="text" autocomplete="off" name="searchQuery" placeholder="Search movies" data-i18n-placeholder="search.placeholder" class="header__input" />
           <button type="submit" class="search-button">
             <svg width="15" height="15" class="search-icon">
               <use href="./images/header-home/header-icon-search.svg#search"></use>
@@ -53,11 +61,11 @@
     </div>
 
     <div class="button-list visually-hidden">
-      <button class="button button--orange" type="button" data-watched-btn>watched</button>
-      <button class="button button--transparent" type="button" data-queue-btn>queue</button>
+      <button class="button button--orange" type="button" data-watched-btn data-i18n="library.watched">watched</button>
+      <button class="button button--transparent" type="button" data-queue-btn data-i18n="library.queue">queue</button>
     </div>
 
-    <p class="error-message visually-hidden">
+    <p class="error-message visually-hidden" data-i18n="search.error">
       Search result not successful. Enter the correct movie name and try again.
     </p>
   </section>

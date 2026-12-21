@@ -1,6 +1,8 @@
 import filmCard from '../templates/film-card.hbs';
 import { fetchMovies } from './api';
-import genres from './genres.json';
+import genresEn from './genres.json';
+import genresUk from './genres-uk.json';
+import { lang, t, translate } from './i18n';
 export const refs = {
   gallery: document.querySelector('.library__list'),
   modal: document.querySelector('.card'),
@@ -14,7 +16,7 @@ export const refs = {
 };
 
 export const namesOfGenres = new Map();
-genres.genres.map(genre => {
+(lang === 'uk' ? genresUk : genresEn).genres.forEach(genre => {
   namesOfGenres.set(genre.id, genre.name);
 });
 
@@ -28,6 +30,7 @@ export function renderGalery({ results }) {
   const markup = getGenres(results).map(filmCard);
   refs.gallery.innerHTML = '';
   refs.gallery.insertAdjacentHTML('beforeend', markup.join(''));
+  translate(refs.gallery);
 
 }
 
@@ -41,13 +44,11 @@ export function getGenres(results) {
       genre_ids.splice(2);
     }
 
-    const newName = genre_ids.map(genreId => {
-      return namesOfGenres.get(genreId);
-    });
+    const newName = genre_ids.map(genreId => namesOfGenres.get(genreId)).filter(Boolean);
 
-    film.release_year = release_date.split('').slice(0, 4).join('');
+    film.release_year = (release_date || '').slice(0, 4);
     if (newName.length === 0) {
-      film.genreWithNames = 'Action';
+      film.genreWithNames = t('genre.other');
       return film;
     }
     film.genreWithNames = newName.length > 1 ? `${newName[0]}, ${newName[1]}` : `${newName[0]}`;

@@ -1,4 +1,5 @@
 import Notiflix from 'notiflix';
+import { t } from './i18n';
 
 
 export function loadData(key) {
@@ -8,7 +9,7 @@ export function loadData(key) {
 
   } catch (error) {
 
-     Notiflix.Notify.warning('Something went wrong.Sorry for the inconvenience');
+     Notiflix.Notify.warning(t('error.generic'));
      return {};
   }
 }
