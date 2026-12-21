@@ -3,12 +3,12 @@
 .header {
   max-width: 1024px;
   min-width: 320px;
-  height: 230px;
+  height: 190px;
   margin: 0 auto;
   position: relative;
   display: flex;
   padding-top: 46px;
-  padding-bottom: 65px;
+  padding-bottom: 25px;
 
   &--home {
     animation-name: homeHeaderBackground;
@@ -402,5 +402,12 @@
     position: absolute;
     top: 14px;
     right: 20px;
+  }
+}
+
+// Mobile: no logo, the menu needs the whole width
+@media screen and (max-width: 767.9px) {
+  .header .header__home-link {
+    display: none;
   }
 }

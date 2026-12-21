@@ -70,6 +70,18 @@ async function createModal(data) {
       console.log(e);
     }
   }
+  // Top-billed actors for the list under the poster
+  const cast = ((data.credits && data.credits.cast) || []).slice(0, 8);
+  data.cast = cast.map(({ name, character, profile_path }) => ({
+    name,
+    character,
+    photo: profile_path ? `https://image.tmdb.org/t/p/w185${profile_path}` : '',
+    initials: name
+      .split(' ')
+      .map(part => part[0])
+      .slice(0, 2)
+      .join(''),
+  }));
   const markup = modalMovie(data);
 
   refs.modalContainer.insertAdjacentHTML('beforeend', markup);

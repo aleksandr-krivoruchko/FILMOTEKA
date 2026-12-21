@@ -8,7 +8,8 @@ export async function fetchMovieById(id) {
   const parmams = {
     api_key: '0a0eacc01c98f8ef04ac7ca82867ea4e',
   };
-  const response = await axios.get(`${url}?api_key=${parmams.api_key}`);
+  // credits: cast list for the film modal
+  const response = await axios.get(`${url}?api_key=${parmams.api_key}&append_to_response=credits`);
   stopPreloader();
   return response.data;
 }

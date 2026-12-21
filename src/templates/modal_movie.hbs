@@ -11,8 +11,23 @@
   </svg>
 </button>
 <div class="card__thumb">
-	<img class="" src='https://image.tmdb.org/t/p/w400{{poster_path}}' alt='{{title}}'/>
-  <button type="button" class="trailer-btn" data-i18n="modal.trailer">TRAILER</button>
+  <div class="card__poster">
+    <img class="" src='https://image.tmdb.org/t/p/w400{{poster_path}}' alt='{{title}}'/>
+    <button type="button" class="trailer-btn" data-i18n="modal.trailer">TRAILER</button>
+  </div>
+  {{#if cast.length}}
+  <div class="card__cast">
+    <h2 class="card__subtitle" data-i18n="modal.cast">Cast</h2>
+    <ul class="cast-list">
+      {{#each cast}}
+      <li class="cast-list__item">
+        {{#if photo}}<img class="cast-list__photo" src="{{photo}}" alt="" loading="lazy" />{{else}}<span class="cast-list__photo cast-list__photo--empty">{{initials}}</span>{{/if}}
+        <span class="cast-list__text"><span class="cast-list__name">{{name}}</span>{{#if character}}<span class="cast-list__role">{{character}}</span>{{/if}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/if}}
 </div>
  <iframe class="trailer-video" data-title='{{original_title}}' src="about:blank" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
