@@ -7,6 +7,7 @@ import { auth, writeUserData, readUserData } from './auth';
 import {onWatchBtnClick, onQueueBtnClick} from "./header-buttons-handlers";
 import axios from 'axios';
 import { lang, t, translate } from './i18n';
+import { watchModal } from './modal-fit';
 
 Notiflix.Notify.init({
   width: '300px',
@@ -90,6 +91,8 @@ async function createModal(data) {
   document.body.style.overflow = 'hidden';
 
   addEventListeners();
+  // after the modal is visible: sizes are known
+  watchModal(refs.modalContainer);
   checkHomepageForDuplicates();
   checkLibraryForDuplicates();
 }

@@ -305,7 +305,7 @@
 }
 
 .card__cast {
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .cast-list {
@@ -368,4 +368,40 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+}
+
+// Desktop/tablet: modal height = poster + paddings; the right column is
+// limited to the poster height by modal-fit.js (actors hidden / text clamped)
+@media screen and (min-width: 768px) {
+  .card {
+    align-items: flex-start;
+  }
+
+  .card__wrapper {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .card__about,
+  .card__cast {
+    flex-shrink: 0;
+  }
+
+  .card__buttons {
+    margin-top: auto;
+    padding-top: 20px;
+    flex-shrink: 0;
+  }
+}
+
+.card__text--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cast-list__item[hidden],
+.card__cast[hidden] {
+  display: none;
 }
