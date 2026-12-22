@@ -91,6 +91,7 @@ async function createModal(data) {
   document.body.style.overflow = 'hidden';
 
   addEventListeners();
+  pushHistoryStep();
   // after the modal is visible: sizes are known
   watchModal(refs.modalContainer);
   checkHomepageForDuplicates();
@@ -153,35 +154,92 @@ onQueueBtnClick();
   changeStyleBtn(button, 'queue');
 }
 
-// Функция обработки бэкдропа
+// Функция обработки бэкдропа: a click outside the card closes everything
 function backDropHandler(e) {
   if (e.currentTarget === e.target) {
-    onCloseModal();
-    return;
+    stepBack(openLevel());
   }
 }
 
+// --- What is open: 0 nothing, 1 the film card, 2 the card with its trailer ---
+function isModalOpen() {
+  return !refs.modal.classList.contains('is-hidden');
+}
+function isTrailerOpen() {
+  const trailer = refs.modalContainer.querySelector('.trailer-video');
+  return Boolean(trailer && trailer.classList.contains('active'));
+}
+function openLevel() {
+  if (!isModalOpen()) return 0;
+  return isTrailerOpen() ? 2 : 1;
+}
+
+// --- Browser history: every opened layer is one step, so the phone's
+// Back button closes the trailer first, then the card ---
+function historyDepth() {
+  return (history.state && history.state.filmModalDepth) || 0;
+}
+function pushHistoryStep() {
+  history.pushState({ filmModalDepth: historyDepth() + 1 }, '');
+}
+// Closes `levels` layers. The steps we pushed are taken back off the history,
+// and the popstate handler below does the closing
+function stepBack(levels) {
+  if (levels <= 0) return;
+  if (historyDepth() >= levels) {
+    history.go(-levels);
+    return;
+  }
+  closeTo(openLevel() - levels);
+}
+function closeTo(level) {
+  if (level < 2) closeTrailer();
+  if (level < 1) onCloseModal();
+}
+window.addEventListener('popstate', () => {
+  const depth = historyDepth();
+  closeTo(depth);
+  // Forward button onto a step whose layer is already closed: step off it again
+  const open = openLevel();
+  if (depth > open) history.go(open - depth);
+});
+
 // Закрытие модалки
 function onCloseModal() {
-  stopTrailer();
-  refs.modal.classList.toggle('is-hidden');
+  if (!isModalOpen()) return;
+  closeTrailer();
+  refs.modal.classList.add('is-hidden');
   document.removeEventListener('keydown', onEscapeClick);
   refs.modal.removeEventListener('click', backDropHandler);
   document.body.style.overflow = '';
 }
 
-// Stops the trailer: a hidden iframe would keep playing sound
-function stopTrailer() {
+// Hides the trailer and stops it: a hidden iframe would keep playing sound
+function closeTrailer() {
   const trailer = refs.modalContainer.querySelector('.trailer-video');
   if (!trailer) return;
-  trailer.setAttribute('src', 'about:blank');
-  trailer.classList.remove('active');
+  setTrailerSrc(trailer, '');
+  refs.modalContainer.querySelector('.trailer-video').classList.remove('active');
+  refs.modalContainer.classList.remove('card--trailer');
 }
 
-// Обработка события по эскейпу
+// Changing an iframe's src adds a step to the page's history, and Back would
+// then go through the video instead of closing it: put in a fresh iframe instead
+function setTrailerSrc(trailer, src) {
+  const current = refs.modalContainer.querySelector('.trailer-video') || trailer;
+  const fresh = current.cloneNode(false);
+  fresh.removeAttribute('src');
+  if (src) fresh.setAttribute('src', src);
+  current.replaceWith(fresh);
+}
+
+// The cross and Escape close one layer: the trailer if it is open, else the card
+function onCloseBtnClick() {
+  stepBack(1);
+}
 function onEscapeClick(e) {
   if (e.code === 'Escape') {
-    onCloseModal();
+    stepBack(1);
   }
 }
 
@@ -190,7 +248,7 @@ function addEventListeners() {
   document.addEventListener('keydown', onEscapeClick);
   refs.modal.addEventListener('click', backDropHandler);
   const closeBtn = document.querySelector('.close-button');
-  closeBtn.addEventListener('click', onCloseModal);
+  closeBtn.addEventListener('click', onCloseBtnClick);
   const addWatchedBtn = document.querySelector('[data-watched]');
   addWatchedBtn.addEventListener('click', onAddWatchedBtn);
   const addQueueBtn = document.querySelector('[data-queue]');
@@ -211,17 +269,23 @@ async function fetch(name) {
 }
 
 // Функция обработки события на кнопку открытия трейлера
-function onTrailerBtnClick(e) {
+function onTrailerBtnClick() {
+  if (isTrailerOpen()) return;
   const trailer = refs.modalContainer.querySelector('.trailer-video');
-  const x = document.querySelector('.close-cross');
 
   currentTrailerTitle = trailer.dataset.title;
   fetch(currentTrailerTitle).then(trailerId => {
-    trailer.setAttribute('src', `https://www.youtube.com/embed/${trailerId}`);
+    // the trailer may have been closed while the search was running
+    if (isTrailerOpen()) {
+      setTrailerSrc(trailer, `https://www.youtube.com/embed/${trailerId}`);
+    }
   });
 
   trailer.classList.add('active');
-  x.classList.add('close-cross-white');
+  refs.modalContainer.classList.add('card--trailer');
+  // on a phone the card scrolls: the trailer sits at its top
+  refs.modalContainer.scrollTop = 0;
+  pushHistoryStep();
 }
 
 // Проверка на наличие фильма в библиотеке и применение соответствующих стилей на кнопки
